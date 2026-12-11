@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Navbat: Style Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", system-ui, sans-serif; color: #4B4868; background: #fff; width: 1240px; padding: 56px; }
+  h1 { font-size: 40px; color: #14122B; font-weight: 800; letter-spacing: -0.02em; }
+  .sub { margin-top: 8px; font-size: 16px; }
+  h2 { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: #5B3DF5; margin: 48px 0 18px; }
+  .sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .sw div { border-radius: 16px; overflow: hidden; border: 1px solid #E6E4F0; }
+  .sw i { display: block; height: 96px; }
+  .sw p { padding: 12px 14px; font-size: 13px; line-height: 1.5; }
+  .sw b { color: #14122B; display: block; font-size: 14px; }
+  .type { border: 1px solid #E6E4F0; border-radius: 16px; }
+  .type .r { display: grid; grid-template-columns: 200px 1fr; padding: 18px 24px; border-bottom: 1px solid #E6E4F0; align-items: center; }
+  .type .r:last-child { border: none; }
+  .type small { font-size: 12px; color: #8C89A6; line-height: 1.5; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .panel { border: 1px solid #E6E4F0; border-radius: 16px; padding: 24px; }
+  .btn { display: inline-flex; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 16px; margin: 0 10px 12px 0; }
+  .sp { display: flex; align-items: flex-end; gap: 18px; }
+  .sp div { text-align: center; font-size: 12px; }
+  .sp i { display: block; background: #EEEAFE; border: 1px solid #5B3DF5; margin-bottom: 6px; }
+  .rad { display: flex; gap: 18px; }
+  .rad div { width: 84px; height: 84px; background: #EEEAFE; border: 2px solid #5B3DF5; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #14122B; }
+  ul { padding-left: 18px; line-height: 1.8; font-size: 15px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 30px; color: #14122B; }
+  .logo i { width: 48px; height: 48px; border-radius: 14px; background: #5B3DF5; display: grid; place-items: center; color: #fff; font-style: normal; font-size: 24px; }
+</style>
+</head>
+<body>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div><h1>Navbat Style Guide</h1><p class="sub">Visual rules used on the Navbat landing page. Task 2, CodeOrbit Tech UI/UX Internship.</p></div>
+    <div class="logo"><i>N</i>Navbat</div>
+  </div>
+
+  <h2>01 · Color palette</h2>
+  <div class="sw">
+    <div><i style="background:#5B3DF5"></i><p><b>Primary</b>#5B3DF5<br>Buttons, links, highlights</p></div>
+    <div><i style="background:#14122B"></i><p><b>Ink</b>#14122B<br>Headings, dark sections</p></div>
+    <div><i style="background:#FFB547"></i><p><b>Accent</b>#FFB547<br>Stars, badges (sparingly)</p></div>
+    <div><i style="background:#1FB58F"></i><p><b>Success</b>#1FB58F<br>Free slots, confirmations</p></div>
+    <div><i style="background:#4B4868"></i><p><b>Body text</b>#4B4868<br>Paragraphs</p></div>
+    <div><i style="background:#EEEAFE"></i><p><b>Primary soft</b>#EEEAFE<br>Icon backgrounds</p></div>
+    <div><i style="background:#F7F6FB"></i><p><b>Background alt</b>#F7F6FB<br>Cards, sections</p></div>
+    <div><i style="background:#E6E4F0"></i><p><b>Line</b>#E6E4F0<br>Borders, dividers</p></div>
+    <div><i style="background:#8C89A6"></i><p><b>Muted</b>#8C89A6<br>Captions, meta text</p></div>
+    <div><i style="background:#FFFFFF"></i><p><b>White</b>#FFFFFF<br>Main background</p></div>
+  </div>
+
+  <h2>02 · Typography (Inter)</h2>
+  <div class="type">
+    <div class="r"><small>H1 · Hero<br>60px / ExtraBold 800 / -2%</small><span style="font-size:52px;font-weight:800;color:#14122B;letter-spacing:-0.02em">Skip the line.</span></div>
+    <div class="r"><small>H2 · Section title<br>40px / ExtraBold 800 / -2%</small><span style="font-size:40px;font-weight:800;color:#14122B;letter-spacing:-0.02em">People love not waiting</span></div>
+    <div class="r"><small>H3 · Card title<br>20px / Bold 700</small><span style="font-size:20px;font-weight:700;color:#14122B">Book in 30 seconds</span></div>
+    <div class="r"><small>Lead<br>20px / Regular 400 / 1.6</small><span style="font-size:20px">Book a barber, salon or clinic in under 30 seconds.</span></div>
+    <div class="r"><small>Body<br>17px / Regular 400 / 1.6</small><span style="font-size:17px">Navbat links you to the real schedule of your favourite places.</span></div>
+    <div class="r"><small>Eyebrow<br>13px / Bold 700 / +12% / CAPS</small><span style="font-size:13px;font-weight:700;letter-spacing:.12em;color:#5B3DF5">FEATURES</span></div>
+  </div>
+
+  <div class="two" style="margin-top:0">
+    <div>
+      <h2>03 · Buttons</h2>
+      <div class="panel">
+        <span class="btn" style="background:#5B3DF5;color:#fff;box-shadow:0 10px 24px -8px rgba(91,61,245,.55)">Download free →</span>
+        <span class="btn" style="background:#4329D6;color:#fff">Hover state</span><br>
+        <span class="btn" style="border:1.5px solid #E6E4F0;color:#14122B">▶ Secondary / ghost</span>
+        <p style="font-size:13px;margin-top:6px">Pill shape (999px radius), padding 16 × 28. Use only one primary button per section.</p>
+      </div>
+    </div>
+    <div>
+      <h2>04 · Spacing (8px scale)</h2>
+      <div class="panel">
+        <div class="sp">
+          <div><i style="width:8px;height:8px"></i>8</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div><div><i style="width:48px;height:48px"></i>48</div><div><i style="width:64px;height:64px"></i>64</div><div><i style="width:96px;height:96px"></i>96</div>
+        </div>
+        <p style="font-size:13px;margin-top:14px">Every margin and padding is a value from this scale. Sections use 96px vertical padding.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h2>05 · Corner radius</h2>
+      <div class="panel"><div class="rad">
+        <div style="border-radius:10px">10 · sm</div><div style="border-radius:16px">16 · md</div><div style="border-radius:28px">28 · lg</div><div style="border-radius:999px">Pill</div>
+      </div></div>
+    </div>
+    <div>
+      <h2>06 · Rules</h2>
+      <div class="panel"><ul>
+        <li>Content width is at most 1180px; layouts use 3-column grids.</li>
+        <li>Text contrast meets WCAG AA (ink on white is 16:1).</li>
+        <li>Accent yellow is never used for text on white.</li>
+        <li>Icons sit on soft tinted squares with a 14px radius.</li>
+        <li>Shadows only on raised items (phone, floating cards, primary button).</li>
+      </ul></div>
+    </div>
+  </div>
+</body>
+</html>

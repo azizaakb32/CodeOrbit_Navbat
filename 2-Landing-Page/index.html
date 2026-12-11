@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navbat: Skip the line. Book your time.</title>
+<style>
+  :root {
+    --primary: #5B3DF5; --primary-dark: #4329D6; --primary-soft: #EEEAFE;
+    --accent: #FFB547; --ink: #14122B; --body: #4B4868; --muted: #8C89A6;
+    --bg: #FFFFFF; --bg-alt: #F7F6FB; --line: #E6E4F0; --success: #1FB58F;
+    --r-sm: 10px; --r-md: 16px; --r-lg: 28px;
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", system-ui, sans-serif; color: var(--body); background: var(--bg); line-height: 1.6; font-size: 17px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--s3); }
+  h1, h2, h3 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; }
+  h1 { font-size: 60px; font-weight: 800; }
+  h2 { font-size: 40px; font-weight: 800; }
+  h3 { font-size: 20px; font-weight: 700; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; transition: .2s; }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px -8px rgba(91,61,245,.55); }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-ghost { color: var(--ink); border: 1.5px solid var(--line); background: #fff; }
+
+  /* NAV */
+  nav { padding: var(--s3) 0; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; color: var(--ink); }
+  .logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--primary); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 18px; }
+  nav ul { display: flex; gap: var(--s4); list-style: none; font-size: 15px; font-weight: 500; }
+  nav a { color: var(--body); text-decoration: none; }
+  nav .btn { padding: 11px 22px; font-size: 14px; }
+
+  /* HERO */
+  .hero { padding: var(--s6) 0 var(--s7); background: radial-gradient(ellipse at 80% 20%, var(--primary-soft), transparent 55%); }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--s6); align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); padding: 6px 14px 6px 6px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .pill span { background: var(--accent); color: var(--ink); padding: 3px 10px; border-radius: 999px; font-size: 12px; }
+  .hero h1 { margin: var(--s3) 0; }
+  .hero h1 em { font-style: normal; color: var(--primary); }
+  .hero p.lead { font-size: 20px; max-width: 520px; }
+  .hero .ctas { display: flex; gap: var(--s2); margin-top: var(--s4); }
+  .stats { display: flex; gap: var(--s5); margin-top: var(--s5); }
+  .stats b { display: block; font-size: 28px; color: var(--ink); font-weight: 800; }
+  .stats span { font-size: 14px; color: var(--muted); }
+
+  .device { position: relative; justify-self: center; }
+  .phone { width: 320px; height: 640px; background: var(--ink); border-radius: 46px; padding: 12px; box-shadow: 0 40px 80px -30px rgba(20,18,43,.5); }
+  .screen { background: var(--bg-alt); border-radius: 36px; height: 100%; padding: 26px 18px; overflow: hidden; }
+  .screen .hi { font-size: 13px; color: var(--muted); } .screen .nm { font-size: 20px; font-weight: 800; color: var(--ink); }
+  .next { margin-top: 16px; background: var(--primary); color: #fff; border-radius: 18px; padding: 16px; }
+  .next small { opacity: .75; font-size: 11px; letter-spacing: .08em; }
+  .next div { font-weight: 700; margin-top: 4px; font-size: 15px; }
+  .next .tm { display: inline-block; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 8px; margin-top: 10px; font-size: 13px; }
+  .mini { background: #fff; border-radius: 16px; padding: 12px; display: flex; gap: 12px; align-items: center; margin-top: 12px; }
+  .mini .av { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+  .mini b { color: var(--ink); font-size: 14px; display: block; } .mini span { font-size: 12px; color: var(--muted); }
+  .mini .free { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--success); background: #E3F7F1; padding: 4px 8px; border-radius: 8px; }
+  .float { position: absolute; background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: 0 20px 40px -16px rgba(20,18,43,.25); font-size: 13px; display: flex; gap: 10px; align-items: center; }
+  .float b { color: var(--ink); display: block; }
+  .f1 { left: -200px; top: 300px; } .f2 { right: -170px; bottom: 70px; }
+  .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 18px; }
+
+  /* LOGOS */
+  .trust { padding: var(--s4) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .trust .wrap { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-weight: 700; font-size: 18px; }
+  .trust small { font-weight: 500; font-size: 14px; }
+
+  /* FEATURES */
+  section.block { padding: var(--s7) 0; }
+  .head { text-align: center; max-width: 640px; margin: 0 auto var(--s6); }
+  .head h2 { margin: var(--s2) 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .feature { background: var(--bg-alt); border-radius: var(--r-lg); padding: var(--s4); }
+  .feature .ic { width: 52px; height: 52px; border-radius: 14px; font-size: 24px; margin-bottom: var(--s3); }
+  .feature h3 { margin-bottom: var(--s1); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin-top: var(--s6); counter-reset: st; }
+  .step { display: flex; gap: var(--s2); align-items: flex-start; }
+  .step::before { counter-increment: st; content: counter(st); flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary); color: var(--primary); font-weight: 800; display: grid; place-items: center; }
+  .step b { color: var(--ink); display: block; }
+
+  /* TESTIMONIALS */
+  .testi { background: var(--ink); }
+  .testi .head h2 { color: #fff; } .testi .head p { color: #B9B6D3; }
+  .card { background: #211F3D; border-radius: var(--r-lg); padding: var(--s4); color: #D9D7EC; }
+  .stars { color: var(--accent); letter-spacing: 3px; margin-bottom: var(--s2); }
+  .card p { font-size: 17px; }
+  .who { display: flex; align-items: center; gap: 12px; margin-top: var(--s3); }
+  .who i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; color: var(--ink); }
+  .who b { color: #fff; display: block; font-size: 15px; } .who span { font-size: 13px; color: #8F8CAE; }
+
+  /* CTA */
+  .cta { padding: var(--s7) 0; }
+  .cta-box { background: linear-gradient(120deg, var(--primary) 0%, #7B5CFF 100%); border-radius: 36px; padding: var(--s6); display: flex; align-items: center; justify-content: space-between; gap: var(--s5); color: #fff; position: relative; overflow: hidden; }
+  .cta-box::after { content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%; background: rgba(255,255,255,.08); right: -80px; top: -120px; }
+  .cta-box h2 { color: #fff; max-width: 560px; }
+  .cta-box p { color: #E2DCFF; margin-top: var(--s2); max-width: 520px; }
+  .stores { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+  .store { background: var(--ink); color: #fff; border-radius: 14px; padding: 12px 22px; display: flex; align-items: center; gap: 12px; min-width: 220px; text-decoration: none; }
+  .store small { display: block; font-size: 11px; opacity: .7; } .store b { font-size: 17px; }
+  .biz { margin-top: 4px; text-align: center; font-size: 14px; color: #E2DCFF; }
+  .biz a { color: #fff; font-weight: 700; }
+
+  footer { border-top: 1px solid var(--line); padding: var(--s4) 0; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo"><i>N</i>Navbat</div>
+  <ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#business">For business</a></li></ul>
+  <a class="btn btn-primary" href="#download">Get the app</a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="pill"><span>New</span> Now in Tashkent, Samarkand &amp; Bukhara</div>
+    <h1>Skip the line.<br><em>Book your time.</em></h1>
+    <p class="lead">Book a barber, beauty salon or clinic in under 30 seconds. See real free slots, get SMS reminders and never wait in a queue again.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#download">Download free →</a>
+      <a class="btn btn-ghost" href="#how">▶ See how it works</a>
+    </div>
+    <div class="stats">
+      <div><b>1,200+</b><span>partner places</span></div>
+      <div><b>85K</b><span>bookings made</span></div>
+      <div><b>4.8 ★</b><span>App Store rating</span></div>
+    </div>
+  </div>
+  <div class="device">
+    <div class="phone"><div class="screen">
+      <div class="hi">Hello,</div><div class="nm">Dilnoza 👋</div>
+      <div class="next"><small>YOUR NEXT BOOKING</small><div>Ustoz Barbershop</div><span class="tm">Today · 18:30</span></div>
+      <div style="font-weight:800;color:var(--ink);margin-top:20px;font-size:15px">Nearby</div>
+      <div class="mini"><div class="av" style="background:#FFE3B8"></div><div><b>Ustoz Barbershop</b><span>★ 4.8 · 0.6 km</span></div><div class="free">17:00</div></div>
+      <div class="mini"><div class="av" style="background:#D9D1FF"></div><div><b>Gulnor Beauty</b><span>★ 4.6 · 1.2 km</span></div><div class="free">19:15</div></div>
+      <div class="mini"><div class="av" style="background:#C9F0E4"></div><div><b>Shifo Clinic</b><span>★ 4.9 · 2.0 km</span></div><div class="free">Tmrw</div></div>
+      <div class="mini"><div class="av" style="background:#FFD3D3"></div><div><b>Malika Nails</b><span>★ 4.7 · 2.4 km</span></div><div class="free">16:40</div></div>
+    </div></div>
+    <div class="float f1"><div class="ic" style="background:#E3F7F1">✓</div><div><b>Booking confirmed</b>Tue 15 · 15:30</div></div>
+    <div class="float f2"><div class="ic" style="background:#FFF1DA">🔔</div><div><b>Reminder</b>Your visit is in 1 hour</div></div>
+  </div>
+</div></header>
+
+<div class="trust"><div class="wrap">
+  <small>Trusted by local businesses</small>
+  <span>Ustoz Barber</span><span>Gulnor Beauty</span><span>Shifo Clinic</span><span>Malika Nails</span><span>DentPro</span>
+</div></div>
+
+<!-- FEATURES -->
+<section class="block" id="features"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Features</div>
+    <h2>Everything you need to stop waiting</h2>
+    <p>Navbat links you to the real schedule of your favourite places, so the time you book is the time you're served.</p>
+  </div>
+  <div class="grid3">
+    <div class="feature"><div class="ic" style="background:var(--primary-soft)">⚡</div><h3>Book in 30 seconds</h3><p>Choose a service, a master and a free slot. That's it: no calls and no waiting on hold.</p></div>
+    <div class="feature"><div class="ic" style="background:#FFF1DA">🗓️</div><h3>Live free slots</h3><p>See real-time availability from each place's own calendar, so nobody gets double-booked.</p></div>
+    <div class="feature"><div class="ic" style="background:#E3F7F1">🔔</div><h3>Smart reminders</h3><p>We send an SMS and a push alert 1 hour before your visit. Need to change plans? Reschedule in one tap.</p></div>
+    <div class="feature"><div class="ic" style="background:#FFE5E5">⭐</div><h3>Honest reviews</h3><p>Only customers who actually visited can leave a review, so the ratings mean something.</p></div>
+    <div class="feature"><div class="ic" style="background:var(--primary-soft)">📍</div><h3>Places near you</h3><p>Find the closest open barber or clinic on the map, sorted by the next free time.</p></div>
+    <div class="feature"><div class="ic" style="background:#FFF1DA">💳</div><h3>Pay your way</h3><p>Pay at the venue, or in the app with Payme, Click or Uzcard.</p></div>
+  </div>
+  <div class="steps" id="how">
+    <div class="step"><div><b>Find a place</b>Search or browse nearby places by category.</div></div>
+    <div class="step"><div><b>Pick a time</b>Choose a service, a master and a free slot.</div></div>
+    <div class="step"><div><b>Just show up</b>Get a reminder and walk straight in.</div></div>
+  </div>
+</div></section>
+
+<!-- TESTIMONIALS -->
+<section class="block testi" id="reviews"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow" style="color:var(--accent)">Testimonials</div>
+    <h2>People love not waiting</h2>
+    <p>What early users told us in our beta test.</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="stars">★★★★★</div><p>"I used to lose an hour every Saturday waiting at the barber. Now I book on the bus and walk straight into the chair."</p><div class="who"><i style="background:#FFE3B8">S</i><div><b>Sardor T.</b><span>Student, Tashkent</span></div></div></div>
+    <div class="card"><div class="stars">★★★★★</div><p>"Booking my son's doctor visit took 20 seconds. The reminder saved me when I'd completely forgotten."</p><div class="who"><i style="background:#D9D1FF">M</i><div><b>Madina R.</b><span>Mother of two, Samarkand</span></div></div></div>
+    <div class="card"><div class="stars">★★★★★</div><p>"Since joining Navbat, my salon has 40% fewer no-shows, and clients stopped calling all day."</p><div class="who"><i style="background:#C9F0E4">G</i><div><b>Gulnora A.</b><span>Salon owner, Bukhara</span></div></div></div>
+  </div>
+</div></section>
+
+<!-- CTA -->
+<section class="cta" id="download"><div class="wrap">
+  <div class="cta-box">
+    <div>
+      <h2>Your time is valuable. Stop spending it in a queue.</h2>
+      <p>Download Navbat for free and make your first booking today. It's free for customers, forever.</p>
+    </div>
+    <div class="stores">
+      <a class="store" href="#"><span style="font-size:24px">🍎</span><div><small>Download on the</small><b>App Store</b></div></a>
+      <a class="store" href="#"><span style="font-size:24px">▶</span><div><small>Get it on</small><b>Google Play</b></div></a>
+      <div class="biz" id="business">Own a business? <a href="#">List it free →</a></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Navbat. A concept design for the CodeOrbit Tech UI/UX Internship.</span><span>Privacy · Terms · Contact</span></div></footer>
+</body>
+</html>

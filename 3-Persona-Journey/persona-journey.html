@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Navbat: User Personas &amp; Journey Map</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", system-ui, sans-serif; background: #F7F6FB; color: #4B4868; width: 1754px; padding: 44px; font-size: 14px; line-height: 1.5; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 26px; }
+  h1 { font-size: 34px; color: #14122B; font-weight: 800; letter-spacing: -0.02em; }
+  .top p { margin-top: 4px; font-size: 15px; }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: #5B3DF5; text-transform: uppercase; }
+  .personas { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .p { background: #fff; border-radius: 22px; padding: 24px; display: grid; grid-template-columns: 150px 1fr 1fr; gap: 22px; border: 1px solid #E6E4F0; }
+  .av { width: 150px; height: 150px; border-radius: 20px; display: grid; place-items: center; font-size: 64px; }
+  .meta { margin-top: 12px; font-size: 13px; }
+  .meta b { color: #14122B; }
+  .p h2 { font-size: 22px; color: #14122B; font-weight: 800; }
+  .p .role { font-size: 13px; color: #8C89A6; margin-bottom: 10px; }
+  .p h4 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #8C89A6; margin: 12px 0 4px; }
+  .p h4:first-child { margin-top: 0; }
+  .p ul { padding-left: 16px; font-size: 13px; }
+  .quote { font-style: italic; color: #14122B; background: #F7F6FB; border-left: 3px solid #5B3DF5; padding: 8px 12px; border-radius: 0 10px 10px 0; font-size: 13px; }
+  .bar { height: 6px; background: #E6E4F0; border-radius: 3px; margin: 4px 0 8px; } .bar i { display: block; height: 100%; background: #5B3DF5; border-radius: 3px; }
+  .bl { display: flex; justify-content: space-between; font-size: 12px; }
+
+  .journey { margin-top: 24px; background: #fff; border-radius: 22px; border: 1px solid #E6E4F0; padding: 24px; }
+  .jh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .jh h3 { font-size: 20px; color: #14122B; font-weight: 800; }
+  .jh span { font-size: 13px; }
+  .grid { display: grid; grid-template-columns: 150px repeat(5, 1fr); gap: 8px; }
+  .lab { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #14122B; display: flex; align-items: center; }
+  .stage { background: #14122B; color: #fff; border-radius: 12px; padding: 12px 14px; font-weight: 700; font-size: 15px; }
+  .stage small { display: block; font-weight: 500; opacity: .6; font-size: 11px; }
+  .cell { background: #F7F6FB; border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  .cell ul { padding-left: 14px; }
+  .think { font-style: italic; color: #14122B; }
+  .pain { background: #FFECEC; color: #7A2B2B; }
+  .opp { background: #E3F7F1; color: #145A47; }
+  .touch { background: #EEEAFE; color: #3A2A99; }
+  .emo { grid-column: 2 / span 5; height: 165px; position: relative; background: #F7F6FB; border-radius: 12px; }
+  .emo svg { position: absolute; inset: 0; }
+  .foot { margin-top: 16px; display: flex; justify-content: space-between; font-size: 12px; color: #8C89A6; }
+  .insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .ins { border-radius: 14px; padding: 14px 16px; background: #14122B; color: #D9D7EC; font-size: 13px; }
+  .ins b { color: #FFB547; display: block; font-size: 12px; letter-spacing: .08em; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div><div class="tag">Task 3 · User research</div><h1>Navbat: User Personas &amp; Journey Map</h1><p>Product: a mobile app for booking time slots at barbershops, salons and clinics in Uzbekistan.</p></div>
+  <div style="text-align:right;font-size:13px">CodeOrbit Tech<br>UI/UX Development Internship</div>
+</div>
+
+<div class="personas">
+  <!-- PERSONA 1 -->
+  <div class="p">
+    <div>
+      <div class="av" style="background:#D9D1FF">👩🏻‍💼</div>
+      <div class="meta"><b>Age:</b> 28<br><b>City:</b> Tashkent<br><b>Job:</b> Marketing manager<br><b>Phone use:</b> 6 h/day<br><b>Apps:</b> Telegram, Instagram, Yandex Go, Payme</div>
+    </div>
+    <div>
+      <h2>Dilnoza Karimova</h2><div class="role">The Busy Professional · Primary persona</div>
+      <div class="quote">"I can work hard all day, but sitting 50 minutes in a salon queue is what drives me crazy."</div>
+      <h4>Goals</h4><ul><li>Book beauty and health visits around her work schedule</li><li>Know exactly when she will be served</li><li>Do everything from her phone, with no calls</li></ul>
+      <h4>Frustrations</h4><ul><li>Salons don't answer the phone during work hours</li><li>Being "booked" but still waiting 30+ minutes</li><li>Has to ask on Telegram whether a master is free</li></ul>
+    </div>
+    <div>
+      <h4>Behaviours</h4><ul><li>Plans her week on Sunday evening</li><li>Picks places by Instagram photos and friends' advice</li><li>Pays by card or Payme, rarely with cash</li></ul>
+      <h4>Tech comfort</h4>
+      <div class="bl"><span>Smartphone skills</span><span>High</span></div><div class="bar"><i style="width:90%"></i></div>
+      <div class="bl"><span>Patience for waiting</span><span>Low</span></div><div class="bar"><i style="width:20%"></i></div>
+      <div class="bl"><span>Price sensitivity</span><span>Medium</span></div><div class="bar"><i style="width:50%"></i></div>
+      <h4>Needs from Navbat</h4><ul><li>Real free time slots</li><li>Reminders before each visit</li><li>Easy rescheduling</li></ul>
+    </div>
+  </div>
+
+  <!-- PERSONA 2 -->
+  <div class="p">
+    <div>
+      <div class="av" style="background:#FFE3B8">👨🏻‍🦳</div>
+      <div class="meta"><b>Age:</b> 54<br><b>City:</b> Samarkand<br><b>Job:</b> School teacher<br><b>Phone use:</b> 2 h/day<br><b>Apps:</b> Telegram, YouTube, Click</div>
+    </div>
+    <div>
+      <h2>Rustam Aliyev</h2><div class="role">The Careful Family Man · Secondary persona</div>
+      <div class="quote">"I just want to see the doctor at a set time. I don't want to stand in the hallway all morning."</div>
+      <h4>Goals</h4><ul><li>Book clinic visits for himself and his mother</li><li>Avoid taking a whole day off for one appointment</li><li>Be sure the booking really exists</li></ul>
+      <h4>Frustrations</h4><ul><li>Small text and confusing apps</li><li>Afraid of pressing the wrong button and losing money</li><li>Clinic phone lines are always busy</li></ul>
+    </div>
+    <div>
+      <h4>Behaviours</h4><ul><li>Asks his children to help with new apps</li><li>Trusts SMS confirmations more than app screens</li><li>Arrives 15 minutes early, every time</li></ul>
+      <h4>Tech comfort</h4>
+      <div class="bl"><span>Smartphone skills</span><span>Low–medium</span></div><div class="bar"><i style="width:35%"></i></div>
+      <div class="bl"><span>Patience for waiting</span><span>Medium</span></div><div class="bar"><i style="width:55%"></i></div>
+      <div class="bl"><span>Price sensitivity</span><span>High</span></div><div class="bar"><i style="width:80%"></i></div>
+      <h4>Needs from Navbat</h4><ul><li>Large, simple buttons</li><li>An SMS confirmation he can show</li><li>Booking for a family member</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="journey">
+  <div class="jh"><h3>Journey map: Dilnoza books a haircut and colouring</h3><span>Scenario: Dilnoza needs a salon visit before a friend's wedding on Saturday.</span></div>
+  <div class="grid">
+    <div></div>
+    <div class="stage"><small>Stage 1</small>Discovery</div>
+    <div class="stage"><small>Stage 2</small>Research &amp; choice</div>
+    <div class="stage"><small>Stage 3</small>Booking</div>
+    <div class="stage"><small>Stage 4</small>Waiting &amp; visit</div>
+    <div class="stage"><small>Stage 5</small>After the visit</div>
+
+    <div class="lab">Actions</div>
+    <div class="cell"><ul><li>Remembers the wedding is close</li><li>A friend shares the Navbat link on Telegram</li><li>Installs the app</li></ul></div>
+    <div class="cell"><ul><li>Filters "Salon" near her office</li><li>Compares ratings, photos and prices</li><li>Checks masters' work</li></ul></div>
+    <div class="cell"><ul><li>Picks service and master</li><li>Chooses Thursday 19:00</li><li>Enters phone, confirms</li></ul></div>
+    <div class="cell"><ul><li>Gets a reminder 1 hour before</li><li>Uses directions to get there</li><li>Is served on time</li></ul></div>
+    <div class="cell"><ul><li>Pays in the app</li><li>Leaves a review</li><li>Books her next visit</li></ul></div>
+
+    <div class="lab">Thinking</div>
+    <div class="cell think">"Another evening wasted in a queue?"</div>
+    <div class="cell think">"Which of these places is actually good?"</div>
+    <div class="cell think">"Is this time really free?"</div>
+    <div class="cell think">"Wow, no waiting at all."</div>
+    <div class="cell think">"I'll use this every time."</div>
+
+    <div class="lab">Touchpoints</div>
+    <div class="cell touch">Telegram, App Store / Play Market, onboarding</div>
+    <div class="cell touch">Home, search, place detail screen</div>
+    <div class="cell touch">Booking form, SMS, confirmation screen</div>
+    <div class="cell touch">Push notification, map, salon front desk</div>
+    <div class="cell touch">Payment, review screen, "My bookings"</div>
+
+    <div class="lab">Emotion</div>
+    <div class="emo">
+      <svg viewBox="0 0 1400 165" preserveAspectRatio="none" width="100%" height="100%">
+        <line x1="0" y1="65" x2="1400" y2="65" stroke="#D5D2E6" stroke-dasharray="6 6"/>
+        <path d="M140 92 C 300 92, 330 100, 420 100 S 600 52, 700 50 S 860 22, 980 20 S 1180 14, 1260 14" fill="none" stroke="#5B3DF5" stroke-width="4"/>
+        <circle cx="140" cy="92" r="9" fill="#fff" stroke="#5B3DF5" stroke-width="4"/>
+        <circle cx="420" cy="100" r="9" fill="#fff" stroke="#E5484D" stroke-width="4"/>
+        <circle cx="700" cy="50" r="9" fill="#fff" stroke="#5B3DF5" stroke-width="4"/>
+        <circle cx="980" cy="20" r="9" fill="#fff" stroke="#1FB58F" stroke-width="4"/>
+        <circle cx="1260" cy="14" r="9" fill="#fff" stroke="#1FB58F" stroke-width="4"/>
+      </svg>
+      <div style="position:absolute;left:0;right:0;bottom:8px;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:12px;font-weight:700">
+        <span>😟 Stressed</span><span style="color:#E5484D">😕 Unsure (lowest point)</span><span>🙂 Hopeful</span><span>😃 Relieved</span><span>🤩 Delighted</span>
+      </div>
+    </div>
+
+    <div class="lab">Pain points</div>
+    <div class="cell pain"><ul><li>Doesn't know such an app exists</li><li>Long sign-up forms put her off</li></ul></div>
+    <div class="cell pain"><ul><li>Too many options and little trust</li><li>Fake or old Instagram photos</li></ul></div>
+    <div class="cell pain"><ul><li>Fear of double booking</li><li>Phone number typos</li></ul></div>
+    <div class="cell pain"><ul><li>Hard to find the salon entrance</li><li>Worries the salon won't see her booking</li></ul></div>
+    <div class="cell pain"><ul><li>Forgets to rebook</li><li>Has to carry cash</li></ul></div>
+
+    <div class="lab">Opportunities</div>
+    <div class="cell opp"><ul><li>Referral link: "Invite a friend"</li><li>Sign up with phone + SMS code only</li></ul></div>
+    <div class="cell opp"><ul><li>Verified reviews from real visits</li><li>Sort by "next free time"</li></ul></div>
+    <div class="cell opp"><ul><li>Slots synced live with the salon calendar</li><li>Phone number mask and auto-fill</li></ul></div>
+    <div class="cell opp"><ul><li>Reminder with a map and entrance photo</li><li>Booking ID shown at the desk</li></ul></div>
+    <div class="cell opp"><ul><li>"Book again" in one tap</li><li>In-app payment (Payme, Click)</li></ul></div>
+  </div>
+
+  <div class="insights">
+    <div class="ins"><b>KEY INSIGHT 1</b>Trust is the lowest point. Verified reviews and live free slots matter most.</div>
+    <div class="ins"><b>KEY INSIGHT 2</b>Both personas trust SMS. Always confirm by SMS, not only inside the app.</div>
+    <div class="ins"><b>KEY INSIGHT 3</b>For Rustam, accessibility is a must: big tap targets, simple words, and booking for family.</div>
+  </div>
+</div>
+
+<div class="foot"><span>Method: proto-personas built from desk research and observed local booking habits (phone calls, Telegram, walk-ins). Next step: check them in 5–6 user interviews.</span><span>Navbat concept · 2026</span></div>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Navbat — Low-Fidelity Wireframes</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", Arial, sans-serif; background: #f4f4f4; color: #222; padding: 48px; width: 2160px; }
+  header { margin-bottom: 36px; }
+  header h1 { font-size: 34px; font-weight: 700; }
+  header p { font-size: 16px; color: #555; margin-top: 8px; max-width: 1100px; line-height: 1.5; }
+  .flow { display: flex; gap: 28px; align-items: flex-start; }
+  .col { width: 340px; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #777; margin-bottom: 10px; }
+  .label b { color: #222; }
+  .phone { width: 340px; height: 700px; border: 3px solid #333; border-radius: 36px; background: #fff; padding: 18px 16px; position: relative; overflow: hidden; }
+  .status { height: 14px; display: flex; justify-content: space-between; font-size: 10px; color: #888; margin-bottom: 14px; }
+  .box { border: 2px solid #999; border-radius: 8px; background: #fff; }
+  .fill { background: #e3e3e3; border: none; }
+  .dark { background: #444; color: #fff; border: none; }
+  .x { position: relative; background: #ececec; border: 2px solid #bbb; border-radius: 8px; }
+  .x::before, .x::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), #bbb, transparent calc(50% + 1px)); }
+  .x::after { background: linear-gradient(to top left, transparent calc(50% - 1px), #bbb, transparent calc(50% + 1px)); }
+  .line { height: 10px; background: #d5d5d5; border-radius: 5px; margin: 6px 0; }
+  .t { font-size: 13px; font-weight: 700; color: #333; }
+  .s { font-size: 11px; color: #777; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .btn { height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 62px; border-top: 2px solid #ccc; display: flex; justify-content: space-around; align-items: center; background: #fafafa; }
+  .tabbar div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: #777; }
+  .tabbar i { width: 20px; height: 20px; border: 2px solid #999; border-radius: 5px; display: block; }
+  .tabbar .on { color: #222; font-weight: 700; } .tabbar .on i { background: #444; border-color: #444; }
+  .chip { padding: 6px 12px; border: 2px solid #aaa; border-radius: 18px; font-size: 11px; }
+  .chip.on { background: #444; color: #fff; border-color: #444; }
+  .notes { margin-top: 16px; background: #fffbe6; border: 1.5px dashed #c9b458; border-radius: 10px; padding: 14px 16px; font-size: 13px; line-height: 1.5; color: #444; }
+  .notes h4 { font-size: 13px; margin-bottom: 6px; color: #222; }
+  .notes ul { padding-left: 16px; }
+  .arrow { align-self: center; font-size: 30px; color: #999; margin-top: -260px; }
+  .num { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #222; color: #fff; font-size: 11px; align-items: center; justify-content: center; margin-right: 6px; }
+  .slot { height: 36px; border: 2px solid #aaa; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .slot.on { background: #444; color: #fff; border-color: #444; }
+  .slot.off { border-style: dashed; color: #bbb; }
+  .legend { margin-top: 36px; display: flex; gap: 28px; font-size: 13px; color: #555; align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { width: 28px; height: 18px; display: inline-block; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Navbat: Low-Fidelity Wireframes</h1>
+  <p><b>App idea:</b> Navbat ("queue" in Uzbek) lets people book a time slot at barbershops, beauty salons and clinics, so they don't have to wait in line. These wireframes cover the main booking flow, from finding a place to managing a booking. Grayscale only: the goal is structure and layout, not visual style.</p>
+</header>
+
+<div class="flow">
+  <!-- 1 HOME -->
+  <div class="col">
+    <div class="label"><span class="num">1</span><b>HOME</b></div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮ ◔</span></div>
+      <div class="row" style="justify-content:space-between">
+        <div><div class="s">Hello,</div><div class="t" style="font-size:18px">Dilnoza 👋</div></div>
+        <div class="x" style="width:40px;height:40px;border-radius:50%"></div>
+      </div>
+      <div class="box row" style="height:46px;margin-top:16px;padding:0 14px"><span class="s">🔍 Search barber, salon, clinic…</span></div>
+      <div class="row" style="margin-top:14px;gap:8px">
+        <span class="chip on">All</span><span class="chip">Barber</span><span class="chip">Salon</span><span class="chip">Clinic</span>
+      </div>
+      <div class="box dark" style="margin-top:16px;padding:14px;border-radius:12px">
+        <div style="font-size:11px;opacity:.7">YOUR NEXT BOOKING</div>
+        <div style="font-weight:700;margin-top:4px">Ustoz Barbershop · Today 18:30</div>
+      </div>
+      <div class="row" style="justify-content:space-between;margin-top:18px"><span class="t">Nearby</span><span class="s">See all</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
+        <div class="row box" style="padding:10px"><div class="x" style="width:64px;height:64px"></div><div style="flex:1"><div class="t">Ustoz Barbershop</div><div class="s">★ 4.8 · 0.6 km</div><div class="s">Next free: 17:00</div></div></div>
+        <div class="row box" style="padding:10px"><div class="x" style="width:64px;height:64px"></div><div style="flex:1"><div class="t">Gulnor Beauty</div><div class="s">★ 4.6 · 1.2 km</div><div class="s">Next free: 19:15</div></div></div>
+        <div class="row box" style="padding:10px"><div class="x" style="width:64px;height:64px"></div><div style="flex:1"><div class="t">Shifo Clinic</div><div class="s">★ 4.9 · 2.0 km</div><div class="s">Next free: Tomorrow</div></div></div>
+      </div>
+      <div class="tabbar"><div class="on"><i></i>Home</div><div><i></i>Search</div><div><i></i>Bookings</div><div><i></i>Profile</div></div>
+    </div>
+    <div class="notes"><h4>Purpose &amp; layout</h4><ul>
+      <li>Starting point: find a place quickly.</li>
+      <li>Search sits at the top because it's the main action.</li>
+      <li>Category chips filter without opening a new screen.</li>
+      <li>A dark "next booking" card shows the user's booking straight away.</li>
+      <li>List cards show the "next free" time, which is what users care about most.</li>
+    </ul></div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- 2 DETAIL -->
+  <div class="col">
+    <div class="label"><span class="num">2</span><b>PLACE DETAIL</b></div>
+    <div class="phone" style="padding:0">
+      <div class="x" style="height:190px;border-radius:0;border:none;border-bottom:2px solid #bbb"></div>
+      <div style="padding:16px">
+        <div class="t" style="font-size:19px">Ustoz Barbershop</div>
+        <div class="s" style="margin-top:4px">★ 4.8 (312 reviews) · Chilonzor, Tashkent</div>
+        <div class="s">Open today 09:00–21:00</div>
+        <div class="row" style="margin-top:14px;gap:8px"><span class="chip on">Services</span><span class="chip">Masters</span><span class="chip">Reviews</span></div>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+          <div class="row box" style="padding:12px;justify-content:space-between"><div><div class="t">Men's haircut</div><div class="s">45 min</div></div><div class="t">80 000</div></div>
+          <div class="row box" style="padding:12px;justify-content:space-between"><div><div class="t">Beard trim</div><div class="s">20 min</div></div><div class="t">40 000</div></div>
+          <div class="row box" style="padding:12px;justify-content:space-between"><div><div class="t">Haircut + beard</div><div class="s">60 min</div></div><div class="t">110 000</div></div>
+        </div>
+        <div class="row" style="margin-top:14px;gap:10px">
+          <div class="x" style="width:44px;height:44px;border-radius:50%"></div><div class="x" style="width:44px;height:44px;border-radius:50%"></div><div class="x" style="width:44px;height:44px;border-radius:50%"></div><span class="s">3 masters</span>
+        </div>
+      </div>
+      <div style="position:absolute;left:16px;right:16px;bottom:18px"><div class="btn dark">Book a time</div></div>
+    </div>
+    <div class="notes"><h4>Purpose &amp; layout</h4><ul>
+      <li>Helps the user decide whether to book here.</li>
+      <li>The large photo area builds trust; the rating and address follow.</li>
+      <li>Tabs keep services, masters and reviews on one screen.</li>
+      <li>Prices and durations are easy to compare.</li>
+      <li>A fixed "Book a time" button stays within thumb reach.</li>
+    </ul></div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- 3 FORM -->
+  <div class="col">
+    <div class="label"><span class="num">3</span><b>BOOKING FORM</b></div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮ ◔</span></div>
+      <div class="row"><span style="font-size:18px">←</span><span class="t" style="font-size:16px">Book a time</span></div>
+      <div class="s" style="margin-top:16px">SERVICE</div>
+      <div class="box row" style="height:44px;padding:0 12px;justify-content:space-between;margin-top:6px"><span class="t">Men's haircut · 45 min</span><span>▾</span></div>
+      <div class="s" style="margin-top:14px">MASTER</div>
+      <div class="row" style="margin-top:6px;gap:8px"><span class="chip">Any</span><span class="chip on">Jasur</span><span class="chip">Bekzod</span><span class="chip">Aziz</span></div>
+      <div class="s" style="margin-top:14px">DATE</div>
+      <div class="row" style="margin-top:6px;gap:6px">
+        <div class="box fill" style="width:50px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="s">Mon</span><b>14</b></div>
+        <div class="box dark" style="width:50px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:11px">Tue</span><b>15</b></div>
+        <div class="box fill" style="width:50px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="s">Wed</span><b>16</b></div>
+        <div class="box fill" style="width:50px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="s">Thu</span><b>17</b></div>
+        <div class="box fill" style="width:50px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="s">Fri</span><b>18</b></div>
+      </div>
+      <div class="s" style="margin-top:14px">TIME</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px">
+        <div class="slot off">10:00</div><div class="slot">11:00</div><div class="slot">12:30</div>
+        <div class="slot off">14:00</div><div class="slot on">15:30</div><div class="slot">17:00</div>
+      </div>
+      <div class="s" style="margin-top:14px">PHONE NUMBER</div>
+      <div class="box row" style="height:44px;padding:0 12px;margin-top:6px"><span class="s">+998 __ ___ __ __</span></div>
+      <div style="position:absolute;left:16px;right:16px;bottom:18px">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="s">Total</span><span class="t">80 000 so'm</span></div>
+        <div class="btn dark">Confirm booking</div>
+      </div>
+    </div>
+    <div class="notes"><h4>Purpose &amp; layout</h4><ul>
+      <li>Collects everything needed for a booking on one screen.</li>
+      <li>Fields follow how people decide: what → who → when.</li>
+      <li>Dates scroll sideways; time slots sit in a grid.</li>
+      <li>Taken slots are dashed and can't be selected.</li>
+      <li>The total appears above the button, so there are no surprises.</li>
+    </ul></div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- 4 CONFIRMATION -->
+  <div class="col">
+    <div class="label"><span class="num">4</span><b>CONFIRMATION</b></div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮ ◔</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;margin-top:60px">
+        <div style="width:96px;height:96px;border-radius:50%;border:3px solid #444;display:flex;align-items:center;justify-content:center;font-size:44px">✓</div>
+        <div class="t" style="font-size:20px;margin-top:20px">You're booked!</div>
+        <div class="s" style="margin-top:6px;text-align:center">We sent an SMS confirmation.<br>We'll remind you 1 hour before.</div>
+      </div>
+      <div class="box" style="margin-top:28px;padding:16px;border-style:dashed">
+        <div class="row" style="justify-content:space-between"><span class="s">Place</span><span class="t">Ustoz Barbershop</span></div>
+        <div class="line" style="background:#eee;height:2px;margin:10px 0"></div>
+        <div class="row" style="justify-content:space-between"><span class="s">Service</span><span class="t">Men's haircut</span></div>
+        <div class="line" style="background:#eee;height:2px;margin:10px 0"></div>
+        <div class="row" style="justify-content:space-between"><span class="s">Master</span><span class="t">Jasur</span></div>
+        <div class="line" style="background:#eee;height:2px;margin:10px 0"></div>
+        <div class="row" style="justify-content:space-between"><span class="s">When</span><span class="t">Tue 15 · 15:30</span></div>
+        <div class="line" style="background:#eee;height:2px;margin:10px 0"></div>
+        <div class="row" style="justify-content:space-between"><span class="s">Booking ID</span><span class="t">#NB-4821</span></div>
+      </div>
+      <div style="position:absolute;left:16px;right:16px;bottom:18px;display:flex;flex-direction:column;gap:10px">
+        <div class="btn box">📍 Get directions</div>
+        <div class="btn dark">Add to calendar</div>
+      </div>
+    </div>
+    <div class="notes"><h4>Purpose &amp; layout</h4><ul>
+      <li>Shows clearly that the booking worked.</li>
+      <li>A large check mark gives instant feedback.</li>
+      <li>The "ticket" summary repeats every detail so the user can check it.</li>
+      <li>Next steps (directions, calendar) are offered as buttons at the bottom.</li>
+    </ul></div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- 5 MY BOOKINGS -->
+  <div class="col">
+    <div class="label"><span class="num">5</span><b>MY BOOKINGS</b></div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮ ◔</span></div>
+      <div class="t" style="font-size:18px">My bookings</div>
+      <div class="row box fill" style="margin-top:14px;padding:4px;border-radius:10px">
+        <div class="btn" style="flex:1;height:36px;background:#fff;border-radius:8px">Upcoming</div>
+        <div class="btn" style="flex:1;height:36px;color:#777">Past</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+        <div class="box" style="padding:14px">
+          <div class="row" style="justify-content:space-between"><span class="t">Ustoz Barbershop</span><span class="chip" style="padding:3px 8px">Confirmed</span></div>
+          <div class="s" style="margin-top:4px">Men's haircut · Jasur</div>
+          <div class="s">Tue 15 · 15:30</div>
+          <div class="row" style="margin-top:10px;gap:8px"><div class="btn box" style="flex:1;height:36px;font-size:12px">Reschedule</div><div class="btn box" style="flex:1;height:36px;font-size:12px">Cancel</div></div>
+        </div>
+        <div class="box" style="padding:14px">
+          <div class="row" style="justify-content:space-between"><span class="t">Shifo Clinic</span><span class="chip" style="padding:3px 8px">Confirmed</span></div>
+          <div class="s" style="margin-top:4px">Dentist check-up</div>
+          <div class="s">Fri 18 · 10:00</div>
+          <div class="row" style="margin-top:10px;gap:8px"><div class="btn box" style="flex:1;height:36px;font-size:12px">Reschedule</div><div class="btn box" style="flex:1;height:36px;font-size:12px">Cancel</div></div>
+        </div>
+      </div>
+      <div class="tabbar"><div><i></i>Home</div><div><i></i>Search</div><div class="on"><i></i>Bookings</div><div><i></i>Profile</div></div>
+    </div>
+    <div class="notes"><h4>Purpose &amp; layout</h4><ul>
+      <li>Lets users manage their bookings without phoning the place.</li>
+      <li>Upcoming and past bookings are split with a toggle.</li>
+      <li>Each card has a status tag and two direct actions.</li>
+      <li>The tab bar shows where the user is in the app.</li>
+    </ul></div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><i style="background:#ececec;border:2px solid #bbb"></i>Image placeholder (X box)</span>
+  <span><i style="background:#444"></i>Primary action / selected</span>
+  <span><i style="border:2px dashed #aaa"></i>Unavailable</span>
+  <span>Flow: Home → Detail → Form → Confirmation → My bookings</span>
+  <span style="margin-left:auto">CodeOrbit Tech UI/UX Internship · Task 1</span>
+</div>
+</body>
+</html>
